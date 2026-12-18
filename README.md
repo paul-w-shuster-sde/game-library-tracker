@@ -12,6 +12,7 @@ The system is split into distinct operational layers to ensure absolute separati
 2. **Data Integrity & Rules Engine (DataLedgerValidationEngine.cs):** Evaluates incoming records against business logic rules before they touch the database layer, focusing on invariant validation and low-allocation performance.
 3. **Data Infrastructure Layer (PostgreSQL):** A robust relational database schema optimized with strict constraint mappings, cascaded relational rules, and performance indexes for analytical querying.
 4. **DevOps & Migration Automation (Jupyter Notebook / Python):** Operates as an environmental migration supervisor utilizing SQLAlchemy to establish automated DDL deployment, database teardown/rebuild, and post-migration validation checks.
+5. **Automated Quality Engineering Suite (NUnit / .NET 8):** An offline-verifiable unit test project (`GameLibraryAnalytics.Tests`) validating zero-allocation `ReadOnlySpan<char>` parsing, stack-allocated `ValidationPayload` invariants, and EF Core relational ledger queries without requiring a live database.
 
 ### 📊 Relational Database Design & Optimizations (schema.sql)
 
@@ -76,3 +77,11 @@ dotnet build --configuration Release
 dotnet run --project GameLibraryAnalytics.csproj
 
 Use code with caution.
+
+### 5. Running the Automated NUnit Validation Suite
+
+Execute the offline NUnit test suite (`GameLibraryAnalytics.Tests`) to verify CSV span parsing, business-rule invariants, and in-memory EF Core ledger validation with zero external database dependencies:
+
+```bash
+dotnet test --verbosity normal
+```
