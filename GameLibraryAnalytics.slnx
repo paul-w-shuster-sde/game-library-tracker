@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GameLibraryAnalytics.csproj" />
+  <Project Path="GameLibraryAnalytics.Tests/GameLibraryAnalytics.Tests.csproj" />
+</Solution>

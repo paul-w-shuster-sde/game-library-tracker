@@ -67,6 +67,7 @@ namespace GameLibraryAnalytics.Core.Validation
 
             // 3. Process records in parallel using 'in' parameter modifiers to prevent stack copying
             var operationalRecords = await _context.Set<GameRecord>()
+                .Where(g => g.Title != "Wallpaper Engine")
                 .AsNoTracking()
                 .Select(g => new { g.GameId, g.HoursPlayed, g.CompletionStatus })
                 .ToListAsync();
