@@ -64,8 +64,7 @@ namespace GameLibraryAnalytics
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            string connectionString = "Server=10.0.0.205;Port=5432;Database=game_library;User Id=postgres;Password=dredd4345;";
-            optionsBuilder.UseNpgsql(connectionString);
+            optionsBuilder.UseNpgsql(Program.BuildConnectionString());
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -86,7 +85,16 @@ namespace GameLibraryAnalytics
     // ==========================================
     class Program
     {
-        private const string RawConnectionString = "Host=10.0.0.205;Port=5432;Username=postgres;Password=dredd4345;Database=game_library";
+        internal static string BuildConnectionString()
+        {
+            string host = Environment.GetEnvironmentVariable("DB_HOST") ?? "localhost";
+            string port = Environment.GetEnvironmentVariable("DB_PORT") ?? "5432";
+            string dbName = Environment.GetEnvironmentVariable("DB_NAME") ?? "game_library";
+            string user = Environment.GetEnvironmentVariable("DB_USER") ?? "postgres";
+            string pass = Environment.GetEnvironmentVariable("DB_PASS") ?? "change_me";
+
+            return $"Host={host};Port={port};Database={dbName};Username={user};Password={pass};";
+        }
 
         static void Main(string[] args)
         {
@@ -250,7 +258,7 @@ namespace GameLibraryAnalytics
 
             try
             {
-                using var connection = new NpgsqlConnection(RawConnectionString);
+                using var connection = new NpgsqlConnection(BuildConnectionString());
                 connection.Open();
 
                 while (true)
@@ -285,7 +293,7 @@ namespace GameLibraryAnalytics
 
             try
             {
-                using var connection = new NpgsqlConnection(RawConnectionString);
+                using var connection = new NpgsqlConnection(BuildConnectionString());
                 connection.Open();
 
                 // Efficiently slice the payload by segments using ReadOnlySpan delimiters
